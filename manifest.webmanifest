@@ -1,0 +1,9 @@
+{
+  "name": "Daily Expense Tracker",
+  "short_name": "Daily Expenses",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#356c52",
+  "description": "Shared daily expenses, weekly and monthly savings overview."
+}

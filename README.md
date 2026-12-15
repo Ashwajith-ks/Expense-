@@ -24,3 +24,6 @@ Income, expenses, and loans are written to Firestore, not local storage. Each br
 - Monthly totals, category breakdown, week-by-week totals, and savings estimate
 - Track loan balances and monthly payments
 - Installable responsive web app
+
+
+Deployment refreshed after Firebase sharing setup.

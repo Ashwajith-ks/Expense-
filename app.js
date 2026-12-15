@@ -195,12 +195,13 @@ $("loanForm").addEventListener("submit",async e=>{
   catch(error){localError(error);}finally{submit.disabled=false;}
 });
 function go(id){$(id).scrollIntoView({behavior:"smooth",block:"start"});}
-["navTransactions","viewAll","mobileTx"].forEach(id=>$(id).onclick=()=>go("transactionsPanel"));
-["navBudgets","navReports","mobileReports"].forEach(id=>$(id).onclick=()=>go("analyticsPanel"));
-["navHome","mobileHome"].forEach(id=>$(id).onclick=()=>window.scrollTo({top:0,behavior:"smooth"}));
+["navTransactions","viewAll","mobileTx"].forEach(id=>{const el=$(id);if(el)el.onclick=()=>go("transactionsPanel")});
+["navBudgets","navReports","mobileReports"].forEach(id=>{const el=$(id);if(el)el.onclick=()=>go("analyticsPanel")});
+["navHome","mobileHome"].forEach(id=>{const el=$(id);if(el)el.onclick=()=>window.scrollTo({top:0,behavior:"smooth"})});
 monthSelect.onchange=render;setupMonths();
 onAuthStateChanged(auth,async user=>{
   currentUser=user;
   if(!user){try{await signInAnonymously(auth);}catch(error){setGate("connecting","Secure sign-in is not enabled yet. The app owner must turn on Anonymous sign-in in Firebase Authentication.");console.error(error);}return;}
   try{await recoverSession();}catch(error){console.error(error);setGate("create","Could not open the shared ledger. Check your internet and invitation link.");}
 });
+

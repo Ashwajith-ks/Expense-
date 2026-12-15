@@ -1,18 +1,26 @@
-# Daily expense tracker
+# Common Ground — shared expense tracker
 
-A mobile-friendly daily expense tracker for household use. It records expenses by date, category, and payer; summarizes weekly and monthly spending; estimates savings from entered income and expenses; and tracks loan balances.
+A mobile-friendly shared household tracker for daily expenses, monthly and weekly summaries, savings estimates, and loan balances.
 
-## Demo behavior
+## Private shared storage
 
-The app starts with a blank ledger and no prefilled salary. Enter monthly income using **Edit** beside Household income. Expenses and loans are saved in the current browser only. This deployed static version does not synchronize between devices yet. Do not use it as a shared household ledger until Firebase sign-in and Firestore sync are configured.
+The live app uses Firebase Authentication (anonymous sign-in) and Cloud Firestore in the Mumbai region. The public GitHub Pages site contains only the app and public Firebase client configuration; the Firestore rules restrict household data to signed-in members.
 
-## Deploy
+The owner creates the household in the app and uses **Invite partner** to copy a one-time invite URL. Share it privately with the partner. The invite is a bearer link: anyone who receives it first can join. The invite is consumed on the first successful join. Do not post the link publicly.
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` publishes the static app to GitHub Pages on pushes to `main`. Once the workflow finishes, GitHub Pages shows the site URL under repository Settings > Pages.
+Income, expenses, and loans are written to Firestore, not local storage. Each browser keeps its anonymous sign-in locally. Clearing that browser’s site data may remove that device’s access; invite again from the household owner if needed.
 
-## Files
+## Setup and deployment
 
-- `index.html`: app UI, mobile layout, expense/loan forms, summaries, and local demo logic.
-- `manifest.webmanifest` and `sw.js`: installable PWA metadata and offline cache.
-- `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
+- GitHub Pages publishes the static web app from `main`.
+- `app.js` initializes the Firebase web client.
+- `firestore.rules` is the production-mode data access policy. Review the rules before changing them.
+- `firebase.json` and `.firebaserc` allow rules deployment with the Firebase CLI from this folder.
 
+## Features
+
+- Add daily expenses with date, category, and payer
+- View the same entries from both household devices as changes arrive
+- Monthly totals, category breakdown, week-by-week totals, and savings estimate
+- Track loan balances and monthly payments
+- Installable responsive web app
